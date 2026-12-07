@@ -1,0 +1,10 @@
+# Versions used for the paper: Python 3.9, scikit-learn 1.6.1, XGBoost 2.1.4
+numpy>=1.23
+pandas>=1.5
+scipy>=1.9
+scikit-learn==1.6.1
+xgboost==2.1.4
+matplotlib>=3.6
+pyreadstat>=1.2      # reads the MICS .sav file
+pytest>=7            # smoke tests
+jupyterlab>=3        # optional: notebooks/
