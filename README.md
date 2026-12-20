@@ -12,6 +12,14 @@ The code reproduces every table and figure of the paper and its Supplementary Ma
 - the sensitivity analyses
 - the rule-based reference for the household stunting-risk task
 
+## Version used in the paper
+
+The revised manuscript (second revision, December 2026) corresponds to **release v2.1.0** (Git tag `v2.1.0`). That release contains:
+
+- `datasets_config.py`: the exact configuration of the revised analysis (Bangladesh DHS 2017-18, 30 / 19 / 24 candidate questions);
+- `docs/candidate_variables.md`: the candidate questions and their codebook mapping (Supplementary Table S1);
+- `results/`: the supplementary tables and the non-identifying fold-level results behind Tables 2 and 5-10 (see `results/README.md` for the file-to-table map).
+
 ## What SA-AGFS does
 
 Health surveys record many answers as categorical codes, so one-hot encoding splits a question into several dummy columns. SA-AGFS selects **whole survey questions** instead of dummies. For each outer training fold it:
@@ -27,11 +35,13 @@ The method is evaluated on three national surveys, each analysed separately:
 
 | Survey | Task | Unit | Candidate questions |
 |---|---|---|---|
-| Indonesia DHS 2017 | child stunting (HAZ < −2) | child | 31 |
+| Bangladesh DHS 2017-18 | child stunting (HAZ < −2) | child | 30 |
 | Thailand MICS 2022 | child stunting (HAZ < −2) | child | 19 |
 | Indonesia SSGI 2024 | household designated at risk of stunting (P1202A) | household record | 24 |
 
-The evaluation uses repeated nested cross-validation (5 outer folds × 3 repeats, 3 inner folds). Outer folds are grouped by survey cluster for DHS and by census block for SSGI.
+An earlier draft used a file distributed as Indonesia DHS 2017. It proved to be a DHS model (training) dataset and was withdrawn; the revised paper analyses the Bangladesh DHS 2017-18 children's recode (`BDKR7RFL.DTA`) instead.
+
+The evaluation uses repeated nested cross-validation (5 outer folds × 3 repeats, 3 inner folds). Outer folds are grouped by survey cluster for BDHS and by census block for SSGI.
 
 ## Repository structure
 
@@ -145,11 +155,11 @@ print(sel["k"], sel["cols"])        # chosen size and selected questions
 
 The survey microdata cannot be redistributed by the authors:
 
-- DHS: available on registration from The DHS Program;
+- Bangladesh DHS 2017-18: available on registration from The DHS Program;
 - MICS: available on registration from UNICEF;
 - SSGI: available on request from the Health Development Policy Agency of the Indonesian Ministry of Health.
 
-The fold assignments in `outputs/` store hashed cluster identifiers only. Do not commit survey files; `data/` is excluded in `.gitignore`.
+The fold assignments in `results/` store hashed cluster identifiers only. Do not commit survey files; `data/` is excluded in `.gitignore`.
 
 ## Citation
 
