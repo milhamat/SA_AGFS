@@ -4,7 +4,7 @@ Each survey is loaded and analysed separately; records are never pooled across s
 
 | Survey            | Positive class                | Excluded records                     |
 |-------------------|-------------------------------|--------------------------------------|
-| DHS 2017 (KR)     | HW70 < -200 (HAZ x 100)       | HW70 missing or >= 9996              |
+| BDHS 2017-18 (KR) | HW70 < -200 (HAZ x 100)       | HW70 missing or >= 9996              |
 | MICS 2022 (ch)    | HAZ2 < -2                     | HAZ2 missing, HAZFLAG == 1           |
 | SSGI 2024         | P1202A == 1 (KRS designation) | P1202A not in {1, 2}                 |
 """
@@ -193,7 +193,7 @@ def make_synthetic(name, n, p, prevalence, n_inf, seed, frac_cat=0.6, miss=0.08,
 
 def demo_surveys():
     """Three synthetic surveys shaped like DHS, MICS (no cluster id) and SSGI."""
-    surveys = [make_synthetic("DHS 2017", 900, 12, 0.366, 4, 1),
+    surveys = [make_synthetic("BDHS 2017-18", 900, 12, 0.366, 4, 1),
                make_synthetic("MICS 2022", 900, 10, 0.151, 3, 2),
                make_synthetic("SSGI 2024", 1500, 10, 0.090, 3, 3)]
     surveys[1].groups = None  # MICS analysis file has no cluster identifier

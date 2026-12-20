@@ -12,7 +12,6 @@ plt.rcParams.update({"font.family": "serif", "font.size": 9, "axes.spines.top": 
 REFERENCE_PIPELINE = pd.DataFrame({
     "Configuration": ["E0 median baseline", "E5 adaptive preprocessing", "E6 fixed embedded",
                       "E7 adaptive embedded", "Dummy (prevalence)"],
-    "DHS 2017": [0.4247, 0.4338, 0.4904, 0.4910, 0.3756],
     "MICS 2022": [0.2716, 0.2716, 0.2548, 0.2573, 0.1634],
     "SSGI 2024": [0.1963, 0.1971, 0.1744, 0.1764, 0.0916]})
 

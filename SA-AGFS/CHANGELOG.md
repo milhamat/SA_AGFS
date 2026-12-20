@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.1.0 (December 2026): second revision, version used in the paper
+
+- DHS task: Bangladesh DHS 2017-18 children's recode (`BDKR7RFL.DTA`, 30 candidate questions) replaces the
+  file distributed as Indonesia DHS 2017, which proved to be a DHS model dataset.
+- `datasets_config.py` holds the exact configuration of the revised analysis (candidate lists 30 / 19 / 24).
+- `docs/candidate_variables.md`: candidate questions and codebook mapping; MICS omitted items listed.
+- `results/`: supplementary tables and non-identifying fold-level results behind Tables 2 and 5-10.
+- `table8_ablation.csv` also reports AP to four decimals.
+- Table 4 / Figure 2 reference values no longer include the withdrawn DHS file.
+
 ## 2.0.0 (December 2026): revised manuscript
 
 ### New analyses

@@ -52,7 +52,7 @@ The paper used Python 3.9, scikit-learn 1.6.1 and XGBoost 2.1.4 (`requirements.t
 
 ## 4. Runtime
 
-TODO (authors): report the hardware and the runtime of `python run.py all` on the real data.
+The revised analysis ran on a laptop with an Intel Core i5-13450HX (10 cores, 16 threads) and 16 GB RAM, with the outer folds in parallel: about 5.1 h of wall-clock time for `python run.py all` (Python 3.9.23, scikit-learn 1.6.1, XGBoost 2.1.4).
 
 ## 5. Output files
 
@@ -69,7 +69,7 @@ TODO (authors): report the hardware and the runtime of `python run.py all` on th
 | `table5_benchmark_AP_ROC.csv` | AP and ROC-AUC, mean ± SD | Table 5 |
 | `table6_stability_parsimony.csv` = `tableS3_jaccard_time.csv` | questions kept, Nogueira stability, Jaccard, time | Table 6, Supplementary Table S3 |
 | `table7_statistical_tests.csv`, `table7_formatted.csv` | paired differences, corrected 90% CI, Holm p, non-inferiority, ranks, Friedman, CD | Table 7 |
-| `table8_ablation.csv` | ablation incl. dummy-level matched budget | Table 8 |
+| `table8_ablation.csv` | ablation incl. dummy-level matched budget; AP also to four decimals | Table 8 |
 | `table9_operating_point.csv` | operating point, mean (SD); folds meeting the floor; main and nested OOF | Table 9 |
 | `sensitivity_per_fold.csv` | per-fold results of every check | Table 10, Supplementary Table S4 |
 | `table10_main_checks.csv`, `tableS4_lambda_grid.csv`, `table10_sensitivity.csv` | AP of SA-AGFS and NONE, stability and k per check | Table 10, Supplementary Table S4 |

@@ -10,7 +10,7 @@ The survey microdata are not part of this repository. This page explains:
 
 | Survey | Data owner | Access | File expected in `data/` |
 |---|---|---|---|
-| Indonesia DHS 2017 | The DHS Program (ICF) | free registration and project approval at https://dhsprogram.com | `IDKR71FL.DTA` (children's recode, Stata) |
+| Bangladesh DHS 2017-18 | The DHS Program (ICF) | free registration and project approval at https://dhsprogram.com | `BDKR7RFL.DTA` (children's recode, Stata) |
 | Thailand MICS 2022 | UNICEF / National Statistical Office of Thailand | free registration at https://mics.unicef.org/surveys | `ch.sav` (children under five, SPSS) |
 | Indonesia SSGI 2024 | Health Development Policy Agency (BKPK), Ministry of Health | on request | `ssgi2024_clean.csv` |
 
@@ -24,7 +24,7 @@ The surveys are analysed separately. Records are never pooled.
 
 | Survey | Positive class | Records excluded | Unit |
 |---|---|---|---|
-| DHS 2017 | `HW70 < -200` (height-for-age z-score × 100 below −2) | `HW70` missing, or special codes 9996-9999 | child |
+| BDHS 2017-18 | `HW70 < -200` (height-for-age z-score × 100 below −2) | `HW70` missing, or special codes 9996-9999 | child |
 | MICS 2022 | `HAZ2 < -2` | `HAZ2` missing, or `HAZFLAG = 1` | child |
 | SSGI 2024 | `P1202A = 1` (family designated at risk of stunting, KRS) | `P1202A` not 1 or 2 | household record |
 
@@ -43,7 +43,7 @@ For SSGI it also counts the households with more than one record when `household
 
 Fill in, for every survey, the lists of Supplementary Table S1:
 
-- `features`: the candidate questions (31 DHS, 19 MICS, 24 SSGI);
+- `features`: the candidate questions (30 BDHS, 19 MICS, 24 SSGI; listed in `candidate_variables.md`);
 - `categorical`: questions treated as categorical. If left empty, questions with at most 12 distinct codes are treated as categorical; check this against the codebook;
 - `special_missing`: codebook non-response codes set to missing before encoding, e.g. `{"m18": [8, 9], "h9": [8]}`.
 
@@ -64,7 +64,7 @@ Sensitivity check (d) removes them (`drop_measures`).
 
 ## 4. Design variables
 
-| Key | DHS 2017 | MICS 2022 | SSGI 2024 | Used for |
+| Key | BDHS 2017-18 | MICS 2022 | SSGI 2024 | Used for |
 |---|---|---|---|---|
 | `group_col` | `v001` (cluster) | none in the analysis file | census-block (PSU) id | grouped outer and inner folds; cluster-aware subsamples (check b) |
 | `weight_col` | `v005` (× 10⁻⁶) | `chweight` | none | survey-weighted training and AP (check f) |

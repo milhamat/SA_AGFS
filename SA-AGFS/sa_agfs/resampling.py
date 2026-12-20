@@ -53,7 +53,7 @@ def strat_subsample(y, n_or_frac, rng, groups=None):
 def k_grid(d, fracs):
     """Integer size grid: round(f * d) with round half to even, clipped to [2, d - 1], duplicates removed.
 
-    d = 31 (DHS) -> [3, 6, 9, 12, 16, 19, 22, 25, 28]; d = 19 (MICS) -> [2, 4, 6, 8, 10, 11, 13, 15, 17];
+    d = 30 (BDHS) -> [3, 6, 9, 12, 15, 18, 21, 24, 27]; d = 19 (MICS) -> [2, 4, 6, 8, 10, 11, 13, 15, 17];
     d = 24 (SSGI) -> [2, 5, 7, 10, 12, 14, 17, 19, 22].
     """
     ks = {int(min(d - 1, max(2, round(f * d)))) for f in fracs}  # Python round = round half to even

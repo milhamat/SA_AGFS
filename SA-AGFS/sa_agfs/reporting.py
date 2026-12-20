@@ -77,6 +77,7 @@ def table8(agg, sels, datasets):
     for d in datasets:
         a = agg[agg.dataset == d].set_index("method")
         t[f"{d} AP"] = [fmt(a.loc[m, "AP_m"], a.loc[m, "AP_s"]) for m in abl]
+        t[f"{d} AP (4 dp)"] = [f"{a.loc[m, 'AP_m']:.4f}" for m in abl]
         t[f"{d} Phi"] = [f"{a.loc[m, 'phi']:.3f}" for m in abl]
         t[f"{d} #var"] = [f"{a.loc[m, 'nsel_m']:.1f}" for m in abl]
         base = sels[d]["SA-AGFS"]
