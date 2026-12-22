@@ -5,8 +5,11 @@ Each survey is loaded and analysed separately; records are never pooled across s
 | Survey            | Positive class                | Excluded records                     |
 |-------------------|-------------------------------|--------------------------------------|
 | BDHS 2017-18 (KR) | HW70 < -200 (HAZ x 100)       | HW70 missing or >= 9996              |
-| MICS 2022 (ch)    | HAZ2 < -2                     | HAZ2 missing, HAZFLAG == 1           |
+| MICS 2022         | column ``stunting`` == 1      | none (already excluded in the file)  |
 | SSGI 2024         | P1202A == 1 (KRS designation) | P1202A not in {1, 2}                 |
+
+``datasets_config.py`` holds the exact settings of the reported run; ``revision/check_config_equivalence.py``
+verifies on the real files that this loader gives the same data as ``revision/revision_run.py``.
 """
 import os
 
@@ -42,12 +45,30 @@ class SurveyData:
                     numeric=len(self.num_cols), categorical=len(self.cat_cols), outcome=self.outcome)
 
 
-def read_table(path, reader):
+def read_table(path, reader, read_kwargs=None):
+    kw = dict(read_kwargs or {})
     if reader == "stata":
-        return pd.read_stata(path, convert_categoricals=False)
+        return pd.read_stata(path, convert_categoricals=False, **kw)
     if reader == "spss":
-        return pd.read_spss(path, convert_categoricals=False)
-    return pd.read_csv(path, low_memory=False)
+        return pd.read_spss(path, convert_categoricals=False, **kw)
+    df = pd.read_csv(path, low_memory=False, **kw)
+    df.columns = [str(c).strip() for c in df.columns]
+    return df
+
+
+def apply_special_missing(X, spec):
+    """Codebook non-response codes -> NaN. ``spec`` maps a column to a list of codes or to ">=N"
+    (every value of at least N, e.g. DHS codes 9994-9999)."""
+    for c, codes in (spec or {}).items():
+        col = find_column(X, c)
+        if col is None:
+            continue
+        if isinstance(codes, str) and codes.startswith(">="):
+            v = pd.to_numeric(X[col], errors="coerce")
+            X[col] = v.where(v < float(codes[2:]))
+        else:
+            X.loc[X[col].isin(codes), col] = np.nan
+    return X
 
 
 def find_column(df, name):
@@ -80,7 +101,7 @@ def compare_characteristics(raw, kept, cols):
 
 def load_survey(name, cfg):
     """Load one survey as configured in ``datasets_config.DATASETS[name]``."""
-    raw = read_table(cfg["path"], cfg["reader"])
+    raw = read_table(cfg["path"], cfg["reader"], cfg.get("read_kwargs"))
     df = raw
     rule = cfg["target_rule"]
     flow = dict(dataset=name, raw_records=len(raw))
@@ -105,6 +126,10 @@ def load_survey(name, cfg):
         df = df[ok].copy()
         y = (pd.to_numeric(df[c]) < -2).astype(int)
         outcome = "Child HAZ < -2 (HAZ2)"
+    elif rule == "column_equals":
+        c = find_column(df, cfg["target_col"])
+        y = (pd.to_numeric(df[c], errors="coerce") == cfg.get("target_value", 1)).astype(int)
+        outcome = f"{cfg['target_col']} == {cfg.get('target_value', 1)}"
     elif rule == "ssgi_p1202a":
         c = find_column(df, "P1202A")
         v = pd.to_numeric(df[c], errors="coerce")
@@ -122,8 +147,17 @@ def load_survey(name, cfg):
     flow.update(analysis_n=len(df), positives=int(y.sum()), negatives=int((1 - y).sum()))
     gc, wc, rc = (find_column(df, cfg.get("group_col")), find_column(df, cfg.get("weight_col")),
                   find_column(df, cfg.get("region_col")))
+    for key, found in (("group_col", gc), ("weight_col", wc), ("region_col", rc)):
+        if cfg.get(key) is not None and found is None:
+            raise KeyError(f"[{name}] {key} = {cfg[key]!r} is not a column of {cfg['path']}")
+    if gc is not None:
+        flow["clusters"] = int(df[gc].nunique())
     groups = df[gc].values if gc is not None else None
-    weights = pd.to_numeric(df[wc], errors="coerce").values * cfg.get("weight_scale", 1.0) if wc is not None else None
+    weights = None
+    if wc is not None:
+        weights = pd.to_numeric(df[wc], errors="coerce").values * cfg.get("weight_scale", 1.0)
+        if cfg.get("weight_normalise", True):  # survey weights rescaled to mean one
+            weights = weights / np.nanmean(weights)
     region = df[rc].values if rc is not None else None
     compare = compare_characteristics(raw, df, cfg.get("compare_cols"))
     feats = cfg["features"]
@@ -132,12 +166,15 @@ def load_survey(name, cfg):
         feats = [c for c in df.columns if c not in excl]
         print(f"[{name}] WARNING: no feature list given -> using {len(feats)} columns. "
               "Set DATASETS[...]['features'] explicitly to reproduce the paper.")
-    leak = [c for c in feats if c in cfg["leakage_exclude"]]
+    excluded = {str(c).lower() for c in cfg["leakage_exclude"]}
+    leak = [c for c in feats if str(c).lower() in excluded]
     assert not leak, f"Leakage variables in feature list: {leak}"
-    X = df[feats].copy()
-    for c, codes in cfg.get("special_missing", {}).items():  # codebook non-response -> NaN
-        if c in X.columns:
-            X.loc[X[c].isin(codes), c] = np.nan
+    missing = [c for c in feats if find_column(df, c) is None]
+    if missing:
+        raise KeyError(f"[{name}] candidate questions not found in {cfg['path']}: {missing}")
+    X = df[[find_column(df, c) for c in feats]].copy()
+    X.columns = list(feats)  # names as written in the configuration (e.g. upper-case DHS codes)
+    X = apply_special_missing(X, cfg.get("special_missing"))
     cat = cfg["categorical"]
     if cat is None:  # heuristic: few distinct integer codes -> categorical (verify with the codebook)
         cat = [c for c in feats if X[c].nunique(dropna=True) <= 12]

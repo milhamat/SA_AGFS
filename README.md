@@ -16,7 +16,8 @@ The code reproduces every table and figure of the paper and its Supplementary Ma
 
 The revised manuscript (second revision, December 2026) corresponds to **release v2.1.0** (Git tag `v2.1.0`). That release contains:
 
-- `datasets_config.py`: the exact configuration of the revised analysis (Bangladesh DHS 2017-18, 30 / 19 / 24 candidate questions);
+- `datasets_config.py`: the exact configuration of the reported run (files, outcome rules, candidate questions and their order, categorical lists, non-response codes, clusters, weights and regions);
+- `revision/`: the code of the reported run; `python revision/check_config_equivalence.py` verifies on the survey files that `datasets_config.py` reproduces its data;
 - `docs/candidate_variables.md`: the candidate questions and their codebook mapping (Supplementary Table S1);
 - `results/`: the supplementary tables and the non-identifying fold-level results behind Tables 2 and 5-10 (see `results/README.md` for the file-to-table map).
 
@@ -48,7 +49,7 @@ The evaluation uses repeated nested cross-validation (5 outer folds × 3 repeats
 ```
 .
 ├── run.py                  command-line entry point (all steps of the pipeline)
-├── datasets_config.py      survey paths, candidate questions, codes: edit before running
+├── datasets_config.py      exact configuration of the reported run (files, questions, codes, design columns)
 ├── sa_agfs/                Python package
 │   ├── config.py           experiment settings and the list of strategies
 │   ├── data.py             loading, outcome construction, record flow, synthetic demo data
@@ -96,13 +97,15 @@ This command runs the whole pipeline on three small synthetic surveys and writes
 
 ## Reproducing the paper
 
-1. Obtain the survey files from the data owners and place them in `data/` (see [docs/data_preparation.md](docs/data_preparation.md)).
-2. Edit `datasets_config.py`:
-   - the candidate questions, categorical questions and special codes (Supplementary Table S1);
-   - the cluster, weight, region and household identifiers;
-   - the codes of the KRS rule.
-3. Make sure `xgboost` is installed. Without it the code falls back to scikit-learn models for testing only.
-4. Run the pipeline:
+1. Obtain the survey files from the data owners and place them in `data/` under the names in `datasets_config.py` (see [docs/data_preparation.md](docs/data_preparation.md)).
+2. `datasets_config.py` already holds the settings of the reported run; nothing needs to be filled in. It sets, per survey, the outcome rule, the candidate questions in the order of the run, the categorical questions, the non-response codes (BDHS `M19` ≥ 9996, `V437`/`V438` ≥ 9994), the clusters (BDHS `v001`, SSGI `PSU`), the weights (BDHS `v005`, SSGI `w_ind_final`, both rescaled to mean one), the regions (BDHS `v024`, MICS `HH7A`, SSGI `P101`) and the rule-based reference. Check it on your files:
+
+```bash
+python revision/check_config_equivalence.py   # must print "identical" for the three surveys
+```
+
+3. Install the versions of `requirements.txt` (Python 3.9, scikit-learn 1.6.1, XGBoost 2.1.4); other scikit-learn versions give different fold splits. Without `xgboost` the code falls back to scikit-learn models for testing only.
+4. The numbers in the paper were produced by the code in [`revision/`](revision/README.md) (`revision_run.py`, then `aggregate.py` and `figures.py`); its outputs are in `results/`. The package pipeline below is the cleaned implementation of the same method and reads the same data through `datasets_config.py`:
 
 ```bash
 python run.py all                   # everything, in the order below
@@ -137,7 +140,7 @@ Useful options:
 | Numbers quoted in the text | `paper_numbers.json` |
 | Fold-level results | `results_per_fold.csv`, `selected_variables_per_fold.json`, `sensitivity_per_fold.csv`, `fold_assignments_*.csv` |
 
-See [docs/reproducibility.md](docs/reproducibility.md) for column definitions, seeds and software versions. The outputs of the paper run are stored in `results/`. They contain no survey values, so the tables can be rebuilt without the microdata: `python run.py tables --out results`.
+See [docs/reproducibility.md](docs/reproducibility.md) for column definitions, seeds and software versions. The outputs of the paper run, including the fold-level results and the fold assignments with hashed cluster identifiers, are in `results/` (file list in [results/README.md](results/README.md)). They contain no survey values.
 
 ## Using SA-AGFS on other data
 
@@ -171,4 +174,4 @@ TODO: choose a license (for example MIT) and add a `LICENSE` file before making 
 
 ## Contact
 
-Nimatul Mamuriyah, Doctoral Program in Informatics Engineering, Universitas Dian Nuswantoro, Semarang, Indonesia. TODO: e-mail address.
+Nimatul Mamuriyah, Doctoral Program in Informatics Engineering, Universitas Dian Nuswantoro, Semarang, Indonesia. nimatul@uib.ac.id

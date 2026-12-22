@@ -98,7 +98,7 @@ The revised analysis ran on a laptop with an Intel Core i5-13450HX (10 cores, 16
 ## 6. Checklist
 
 1. `pytest -q` passes.
-2. `datasets_config.py` holds the candidate lists of Supplementary Table S1.
+2. `python revision/check_config_equivalence.py` prints "identical" for the three surveys (`datasets_config.py` = settings of the reported run).
 3. `python run.py data` reproduces the counts of Table 2.
 4. `python run.py all` with XGBoost 2.1.4 installed.
 5. Compare `table5_benchmark_AP_ROC.csv` and `table6_stability_parsimony.csv` with Tables 5 and 6 of the paper.

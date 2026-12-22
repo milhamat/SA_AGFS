@@ -4,7 +4,13 @@
 
 - DHS task: Bangladesh DHS 2017-18 children's recode (`BDKR7RFL.DTA`, 30 candidate questions) replaces the
   file distributed as Indonesia DHS 2017, which proved to be a DHS model dataset.
-- `datasets_config.py` holds the exact configuration of the revised analysis (candidate lists 30 / 19 / 24).
+- `datasets_config.py` holds the exact configuration of the reported run: candidate lists and their order (30 / 19 / 24),
+  categorical lists, BDHS non-response codes (M19 >= 9996, V437/V438 >= 9994), clusters (BDHS v001, SSGI PSU),
+  weights (v005, w_ind_final, rescaled to mean one), regions (v024, HH7A, P101), file formats and the KRS rule.
+- `sa_agfs/data.py`: CSV read options, `column_equals` outcome rule (MICS), threshold non-response codes,
+  weight rescaling, case-insensitive column lookup; stops if a configured design column is missing.
+- `revision/`: exact code of the reported run; `revision/check_config_equivalence.py` verifies on the real
+  files that `datasets_config.py` gives the same data as that code.
 - `docs/candidate_variables.md`: candidate questions and codebook mapping; MICS omitted items listed.
 - `results/`: supplementary tables and non-identifying fold-level results behind Tables 2 and 5-10.
 - `table8_ablation.csv` also reports AP to four decimals.

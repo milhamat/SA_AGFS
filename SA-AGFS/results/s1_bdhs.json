@@ -1,0 +1,269 @@
+[
+ {
+  "code": "M19",
+  "label": "birth weight in kilograms (3 decimals)",
+  "type": "N",
+  "nuniq": 80,
+  "missing_pct": 72.2,
+  "special_present": {
+   "9996": "not weighed at birth",
+   "9998": "don't know"
+  }
+ },
+ {
+  "code": "H11",
+  "label": "had diarrhea recently",
+  "type": "C",
+  "nuniq": 2,
+  "missing_pct": 0.0,
+  "special_present": {}
+ },
+ {
+  "code": "B4",
+  "label": "sex of child",
+  "type": "C",
+  "nuniq": 2,
+  "missing_pct": 0.0,
+  "special_present": {}
+ },
+ {
+  "code": "H22",
+  "label": "had fever in last two weeks",
+  "type": "C",
+  "nuniq": 3,
+  "missing_pct": 0.0,
+  "special_present": {}
+ },
+ {
+  "code": "H3",
+  "label": "received dpt 1",
+  "type": "C",
+  "nuniq": 5,
+  "missing_pct": 38.3,
+  "special_present": {}
+ },
+ {
+  "code": "H31",
+  "label": "had cough in last two weeks",
+  "type": "C",
+  "nuniq": 2,
+  "missing_pct": 0.0,
+  "special_present": {}
+ },
+ {
+  "code": "H2",
+  "label": "received bcg",
+  "type": "C",
+  "nuniq": 5,
+  "missing_pct": 38.3,
+  "special_present": {}
+ },
+ {
+  "code": "H4",
+  "label": "received polio 1",
+  "type": "C",
+  "nuniq": 5,
+  "missing_pct": 38.3,
+  "special_present": {}
+ },
+ {
+  "code": "H5",
+  "label": "received dpt 2",
+  "type": "C",
+  "nuniq": 5,
+  "missing_pct": 38.3,
+  "special_present": {}
+ },
+ {
+  "code": "H6",
+  "label": "received polio 2",
+  "type": "C",
+  "nuniq": 5,
+  "missing_pct": 38.3,
+  "special_present": {}
+ },
+ {
+  "code": "H7",
+  "label": "received dpt 3",
+  "type": "C",
+  "nuniq": 5,
+  "missing_pct": 38.3,
+  "special_present": {}
+ },
+ {
+  "code": "H8",
+  "label": "received polio 3",
+  "type": "C",
+  "nuniq": 5,
+  "missing_pct": 38.3,
+  "special_present": {}
+ },
+ {
+  "code": "H9",
+  "label": "received measles 1",
+  "type": "C",
+  "nuniq": 5,
+  "missing_pct": 38.3,
+  "special_present": {}
+ },
+ {
+  "code": "M15",
+  "label": "place of delivery",
+  "type": "C",
+  "nuniq": 16,
+  "missing_pct": 38.3,
+  "special_present": {
+   "96": "other"
+  }
+ },
+ {
+  "code": "H34",
+  "label": "vitamin a in last 6 months",
+  "type": "C",
+  "nuniq": 3,
+  "missing_pct": 0.0,
+  "special_present": {}
+ },
+ {
+  "code": "M4",
+  "label": "duration of breastfeeding",
+  "type": "N",
+  "nuniq": 38,
+  "missing_pct": 40.6,
+  "special_present": {
+   "94": "never breastfed",
+   "95": "still breastfeeding"
+  }
+ },
+ {
+  "code": "M5",
+  "label": "months of breastfeeding",
+  "type": "N",
+  "nuniq": 38,
+  "missing_pct": 40.6,
+  "special_present": {
+   "94": "never breastfed",
+   "97": "inconsistent"
+  }
+ },
+ {
+  "code": "V024",
+  "label": "division",
+  "type": "C",
+  "nuniq": 8,
+  "missing_pct": 0.0,
+  "special_present": {}
+ },
+ {
+  "code": "V025",
+  "label": "type of place of residence",
+  "type": "C",
+  "nuniq": 2,
+  "missing_pct": 0.0,
+  "special_present": {}
+ },
+ {
+  "code": "V101",
+  "label": "division",
+  "type": "C",
+  "nuniq": 8,
+  "missing_pct": 0.0,
+  "special_present": {}
+ },
+ {
+  "code": "V106",
+  "label": "highest educational level",
+  "type": "C",
+  "nuniq": 4,
+  "missing_pct": 0.0,
+  "special_present": {}
+ },
+ {
+  "code": "V113",
+  "label": "source of drinking water",
+  "type": "C",
+  "nuniq": 13,
+  "missing_pct": 0.0,
+  "special_present": {
+   "97": "not a dejure resident"
+  }
+ },
+ {
+  "code": "V116",
+  "label": "type of toilet facility",
+  "type": "C",
+  "nuniq": 11,
+  "missing_pct": 0.0,
+  "special_present": {
+   "97": "not a dejure resident"
+  }
+ },
+ {
+  "code": "V136",
+  "label": "number of household members (listed)",
+  "type": "N",
+  "nuniq": 22,
+  "missing_pct": 0.0,
+  "special_present": {}
+ },
+ {
+  "code": "V137",
+  "label": "number of children 5 and under in household (de jure)",
+  "type": "C",
+  "nuniq": 7,
+  "missing_pct": 0.0,
+  "special_present": {}
+ },
+ {
+  "code": "V161",
+  "label": "type of cooking fuel",
+  "type": "C",
+  "nuniq": 13,
+  "missing_pct": 0.1,
+  "special_present": {
+   "95": "no food cooked in house",
+   "96": "other",
+   "97": "not a dejure resident"
+  }
+ },
+ {
+  "code": "V190",
+  "label": "wealth index combined",
+  "type": "C",
+  "nuniq": 5,
+  "missing_pct": 0.0,
+  "special_present": {}
+ },
+ {
+  "code": "V191",
+  "label": "wealth index factor score combined (5 decimals)",
+  "type": "N",
+  "nuniq": 6369,
+  "missing_pct": 0.0,
+  "special_present": {}
+ },
+ {
+  "code": "V437",
+  "label": "respondent's weight in kilograms (1 decimal)",
+  "type": "N",
+  "nuniq": 547,
+  "missing_pct": 0.3,
+  "special_present": {
+   "9994": "not present",
+   "9995": "refused",
+   "9996": "other"
+  }
+ },
+ {
+  "code": "V438",
+  "label": "respondent's height in centimeters (1 decimal)",
+  "type": "N",
+  "nuniq": 329,
+  "missing_pct": 0.3,
+  "special_present": {
+   "9994": "not present",
+   "9995": "refused",
+   "9996": "other"
+  }
+ }
+]

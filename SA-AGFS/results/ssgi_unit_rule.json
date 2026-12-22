@@ -1,0 +1,39 @@
+{
+ "records": 280019,
+ "households": 256226,
+ "hh_gt1": 22952,
+ "records_in_hh_gt1": 46745,
+ "idart_unique": 280019,
+ "psu": 33277,
+ "provinces": 38,
+ "hh_gt1_discordant": 1867,
+ "rule_age_order": {
+  "recall": 0.34369200394866734,
+  "precision": 0.1041771394374626,
+  "specificity": 0.7061336348716499,
+  "alert": 0.2983726104300065,
+  "n_flag": 83550
+ },
+ "rule_age": {
+  "recall": 0.2437117472852912,
+  "precision": 0.10127330007876083,
+  "specificity": 0.7849497828767069,
+  "alert": 0.21764237426746041,
+  "n_flag": 60944
+ },
+ "rule_order": {
+  "recall": 0.18720631786771966,
+  "precision": 0.11117103597054824,
+  "specificity": 0.8511743503969469,
+  "alert": 0.15229680843085647,
+  "n_flag": 42646
+ },
+ "rule_age_order_interval1": {
+  "recall": 0.40343534057255676,
+  "precision": 0.10336803553181372,
+  "specificity": 0.6520373467769166,
+  "alert": 0.352979619240123,
+  "n_flag": 98841
+ },
+ "prevalence": 0.09044029155164471
+}

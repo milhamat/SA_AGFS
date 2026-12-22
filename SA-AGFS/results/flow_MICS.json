@@ -1,0 +1,1 @@
+{"dataset": "MICS 2022", "raw_records": 9769, "analysis_n": 9769, "positives": 1471, "negatives": 8298, "cat_cols": ["UB2", "HL4", "UB9", "BD2", "BD3", "BD4", "BD9", "BD7A", "BD7D", "BD7E", "IM11", "melevel", "windex5", "HH6", "HH7", "DDS", "MDD", "NutritionSupport"], "num_cols": ["HH7A"]}
